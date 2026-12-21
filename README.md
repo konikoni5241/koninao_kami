@@ -1,1 +1,0 @@
-# koninao_kami
