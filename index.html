@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>垢抜け関西人のAI髪型診断｜お前に似合う髪型、知ってる？</title>
+  <meta name="description" content="顔写真と10問の診断で、あなたにおすすめの髪型TOP3が分かる！無料・登録不要。写真は端末の中だけで分析し、外部に送信しません。美容室でのオーダー文・セット方法・地域の美容室検索まで。">
+  <meta property="og:title" content="垢抜け関西人のAI髪型診断">
+  <meta property="og:description" content="お前に似合う髪型、知ってる？顔写真と10問の診断で、おすすめの髪型TOP3が分かる！">
+  <meta property="og:type" content="website">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- 外部へ送信できる先を制限（写真が外に出ないようにするための保険）。
+       CDN フォールバックを使わない場合は jsdelivr / storage.googleapis.com を消してもOK -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com; img-src 'self' data: blob:; style-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" href="./images/char-face.webp" type="image/webp">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <button type="button" class="topbar__brand" data-go="start" aria-label="トップへ戻る">
+      <span class="topbar__mark">AK</span><span>AI HAIR DIAGNOSIS</span>
+    </button>
+    <button type="button" class="topbar__link" id="btn-topbar-result" hidden>前回の結果</button>
+  </header>
+
+  <main class="app" id="app">
+
+    <!-- ================= トップ ================= -->
+    <section class="screen is-active" id="screen-start" aria-labelledby="start-title">
+      <div class="start">
+        <p class="eyebrow">AI HAIRSTYLE DIAGNOSIS</p>
+        <p class="brand">垢抜け関西人のAI髪型診断</p>
+        <h1 class="start__title" id="start-title">お前に似合う髪型、<br>知ってる？</h1>
+
+        <div class="hero">
+          <div class="hero__ring" aria-hidden="true">
+            <span>MASH</span><span>CENTER PART</span><span>UP BANG</span><span>WOLF</span><span>COMMA</span>
+          </div>
+          <img class="hero__char js-char" src="./images/char.webp" width="581" height="760" alt="「関西人」と書かれたTシャツを着たキャラクター（垢抜け関西人）">
+          <p class="bubble bubble--hero">髪型で人生<br>変わるで。<br><strong>任せとき！</strong></p>
+        </div>
+
+        <p class="start__lead">顔写真と10問の診断で、<br>あなたにおすすめの髪型TOP3が分かる！</p>
+
+        <div class="start__cta">
+          <button type="button" class="btn btn--primary btn--xl" id="btn-start">
+            <span>無料で髪型診断する</span><span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="btn btn--outline" id="btn-salon-only">📍 美容室だけ探す</button>
+          <button type="button" class="btn btn--ghost" id="btn-show-last" hidden>前回の診断結果を見る</button>
+        </div>
+
+        <ol class="flow" aria-label="診断の流れ">
+          <li><b>01</b><span>顔写真で輪郭を分析<small>写真なしでもOK</small></span></li>
+          <li><b>02</b><span>10問に答える</span></li>
+          <li><b>03</b><span>おすすめ髪型TOP3</span></li>
+          <li><b>04</b><span>ChatGPTで自分の顔で試す</span></li>
+          <li><b>05</b><span>近くの美容室を探す</span></li>
+          <li><b>06</b><span>オーダー文とセット方法</span></li>
+        </ol>
+
+        <ul class="start__meta">
+          <li>💸 完全無料</li>
+          <li>🔒 写真は外部に送信しない</li>
+          <li>🙅 登録・ログイン不要</li>
+        </ul>
+        <p class="fineprint">※この診断は、顔の形の比率と回答内容から髪型を提案するものです。医学的な診断や、外見の優劣を判定するサービスではありません。</p>
+      </div>
+    </section>
+
+    <!-- ================= 顔写真 ================= -->
+    <section class="screen" id="screen-photo" aria-labelledby="photo-title">
+      <div class="wrap">
+        <p class="step-label">STEP 1</p>
+        <h2 class="h2" id="photo-title">写真から顔の特徴を分析</h2>
+
+        <div class="notice notice--privacy">
+          <p class="notice__title">🔒 写真の使い道</p>
+          <ul>
+            <li>顔の輪郭の比率（縦横比・頬やあごの幅）を測り、髪型のシルエットとの相性を<strong>参考</strong>にするためだけに使います。</li>
+            <li>分析は<strong>この端末のブラウザの中だけ</strong>で行います。写真はサーバーに送信・保存されません。</li>
+            <li>ページを閉じる・「写真を削除」を押すと、写真は消えます（端末にも保存しません）。</li>
+          </ul>
+        </div>
+
+        <!-- 選択前 -->
+        <div class="upload" id="upload-box">
+          <label class="upload__drop" for="photo-input">
+            <span class="upload__icon" aria-hidden="true">📷</span>
+            <span class="upload__main">顔写真を選ぶ</span>
+            <span class="upload__sub">JPG / PNG / WebP</span>
+          </label>
+          <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" class="visually-hidden">
+          <p class="upload__tip">💡 正面から撮影した、顔全体が見える写真がおすすめです。<br>前髪でおでこやあごが隠れていない、明るい写真だと分析しやすいです。</p>
+        </div>
+
+        <!-- 選択後 -->
+        <div class="analyze" id="analyze-box" hidden>
+          <div class="analyze__frame">
+            <canvas id="photo-canvas" aria-label="選んだ写真のプレビュー"></canvas>
+            <div class="analyze__loading" id="analyze-loading" hidden>
+              <div class="scanner" aria-hidden="true"></div>
+              <p id="analyze-loading-text">顔の特徴点を分析中…</p>
+            </div>
+          </div>
+          <div class="analyze__result" id="analyze-result" aria-live="polite"></div>
+          <div class="analyze__actions">
+            <button type="button" class="btn btn--primary" id="btn-photo-next" hidden>この結果で10問に進む →</button>
+            <button type="button" class="btn btn--outline" id="btn-photo-retry" hidden>もう一度分析する</button>
+            <label class="btn btn--outline" for="photo-input" id="btn-photo-reselect">写真を選び直す</label>
+            <button type="button" class="btn btn--ghost btn--danger" id="btn-photo-delete">🗑 写真を削除</button>
+          </div>
+        </div>
+
+        <div class="divider"><span>または</span></div>
+        <button type="button" class="btn btn--outline btn--block" id="btn-no-photo">写真を使わずに診断する</button>
+
+        <!-- 写真なし：顔型の自己申告 -->
+        <div class="self-face" id="self-face" hidden>
+          <h3 class="h3">自分の顔型は？</h3>
+          <p class="muted">分からなければ「分からない」でOK。顔型が分からなくても、ほかの回答からおすすめを出せます。</p>
+          <div class="choice-grid" id="self-face-options" role="radiogroup" aria-label="顔型の自己申告"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10問 ================= -->
+    <section class="screen" id="screen-quiz" aria-label="診断の質問">
+      <div class="wrap quiz">
+        <div class="quiz__bar">
+          <button type="button" class="quiz__back" id="btn-quiz-back" aria-label="前の質問に戻る">←</button>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progress">
+            <div class="progress__fill" id="progress-fill"></div>
+          </div>
+          <span class="quiz__count" id="quiz-count">1/10</span>
+        </div>
+        <div class="quiz__body" id="quiz-body" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= 診断中 ================= -->
+    <section class="screen" id="screen-loading" aria-label="診断中">
+      <div class="loading">
+        <img class="loading__face js-char" src="./images/char-face.webp" width="294" height="320" alt="">
+        <div class="loading__bar"><span></span></div>
+        <p>回答と顔の特徴を組み合わせて計算中…</p>
+      </div>
+    </section>
+
+    <!-- ================= 結果 ================= -->
+    <section class="screen" id="screen-result" aria-labelledby="result-title">
+      <nav class="stepnav" aria-label="結果ページ内の移動">
+        <a href="#sec-top3">TOP3</a><a href="#sec-ai">AIで試す</a><a href="#sec-salon">美容室</a><a href="#sec-order">オーダー</a><a href="#sec-set">セット</a>
+      </nav>
+
+      <div class="wrap">
+        <!-- ① TOP3 -->
+        <div class="result-hero" id="sec-top3">
+          <p class="result-hero__done">🎉 診断完了！</p>
+          <h2 class="result-hero__title" id="result-title">お前におすすめの髪型TOP3！</h2>
+          <div class="result-hero__char">
+            <img class="js-char" src="./images/char-face.webp" width="294" height="320" alt="垢抜け関西人">
+            <p class="bubble bubble--left" id="result-bubble"></p>
+          </div>
+          <ol class="podium" id="podium"></ol>
+          <p class="result-hero__basis" id="result-basis"></p>
+        </div>
+
+        <div id="top-cards"></div>
+        <div id="interim-note"></div>
+
+        <!-- ② ChatGPTで試す -->
+        <section class="panel panel--dark" id="sec-ai" aria-labelledby="ai-title">
+          <p class="step-label step-label--light">STEP 4–5</p>
+          <h2 class="h2" id="ai-title">🔥 自分の顔で髪型を試してみよう！</h2>
+          <p class="panel__lead">切ってから後悔する前に、AIで試してみよう！</p>
+
+          <div class="age-gate" id="age-gate">
+            <p class="age-gate__q">ChatGPTの案内を表示する前に、年齢を教えてください（保存・送信はしません）</p>
+            <div class="seg" role="radiogroup" aria-label="年齢">
+              <button type="button" class="seg__btn" data-age="under13">12歳以下</button>
+              <button type="button" class="seg__btn" data-age="13to18">13〜18歳</button>
+              <button type="button" class="seg__btn" data-age="over18">19歳以上</button>
+            </div>
+          </div>
+
+          <div id="ai-under13" hidden class="notice notice--soft">
+            <p class="notice__title">ChatGPTは13歳未満の人は使えません</p>
+            <p>代わりに、下の「髪型の参考画像」と「美容師さんへのオーダー文」を使えば、美容室でしっかり伝えられるよ！</p>
+            <a class="btn btn--light btn--block" href="#sec-order">✂️ オーダー文を見る</a>
+          </div>
+
+          <div id="ai-flow" hidden>
+            <div id="ai-consent" class="notice notice--soft" hidden>
+              <p class="notice__title">👪 保護者の同意が必要です</p>
+              <p>13〜18歳の人がChatGPTを使うときは、保護者の同意が必要です。顔写真をChatGPTにアップロードすることも含めて、保護者に確認してから使ってください。</p>
+              <label class="check"><input type="checkbox" id="consent-check"> 保護者の同意を得ました</label>
+            </div>
+
+            <div class="ai-pick">
+              <p class="ai-pick__label">試してみたい髪型を選ぶ</p>
+              <div class="tabs js-style-tabs" data-scope="ai" role="tablist"></div>
+            </div>
+
+            <ol class="ai-steps" id="ai-steps">
+              <li class="ai-step">
+                <span class="ai-step__num">STEP 1</span>
+                <h3 class="ai-step__title">試してみたい髪型の画像を保存！</h3>
+                <div class="ai-step__body" id="ai-image"></div>
+              </li>
+              <li class="ai-step">
+                <span class="ai-step__num">STEP 2</span>
+                <h3 class="ai-step__title">AI用プロンプトをコピー！</h3>
+                <div class="ai-step__body">
+                  <details class="prompt-box">
+                    <summary>プロンプトの中身を見る</summary>
+                    <pre id="prompt-text" class="prompt-box__text"></pre>
+                  </details>
+                  <button type="button" class="btn btn--light btn--block js-need-consent" id="btn-copy-prompt">📋 プロンプトをコピー</button>
+                </div>
+              </li>
+              <li class="ai-step">
+                <span class="ai-step__num">STEP 3</span>
+                <h3 class="ai-step__title">ChatGPTを開く！</h3>
+                <div class="ai-step__body">
+                  <button type="button" class="btn btn--gold btn--block js-need-consent" id="btn-open-chatgpt">✨ ChatGPTで髪型を試す</button>
+                  <p class="tiny">※ChatGPTの公式サイト（chatgpt.com）が新しいタブで開きます。このサイトの診断結果はそのまま残ります。</p>
+                </div>
+              </li>
+              <li class="ai-step">
+                <span class="ai-step__num">STEP 4</span>
+                <h3 class="ai-step__title">ChatGPTでやること</h3>
+                <ol class="ai-howto">
+                  <li><b>①</b>自分の顔写真を添付</li>
+                  <li><b>②</b>保存した髪型の参考画像を添付</li>
+                  <li><b>③</b>コピーしたプロンプトを貼り付ける</li>
+                  <li><b>④</b>送信して、AIに画像を生成してもらう</li>
+                </ol>
+              </li>
+            </ol>
+
+            <div class="caution-list">
+              <p>⚠️ 生成される画像はあくまでイメージです。元の顔が完全に維持される保証はなく、実際の仕上がりとも異なる場合があります。</p>
+              <p>⚠️ ChatGPTの無料プランでは、画像のアップロードや画像生成の回数に制限があります（制限の内容はOpenAI側で変わることがあります）。</p>
+              <p>⚠️ このサイトからChatGPTへ写真が自動で送られることはありません。アップロードするかどうかは自分で決めてください。ChatGPTでの写真の扱いはOpenAIの規約に従います。</p>
+              <p>⚠️ 他人の写真は使わないでください。</p>
+            </div>
+          </div>
+          <p class="panel__alt">ChatGPTを使わなくても大丈夫！参考画像とオーダー文だけで美容室でしっかり伝えられます。</p>
+        </section>
+
+        <!-- ③ 美容室検索 -->
+        <section class="panel" id="sec-salon" aria-labelledby="salon-title">
+          <p class="step-label">STEP 6</p>
+          <h2 class="h2" id="salon-title">📍 その髪型が得意な美容室を探そう！</h2>
+          <p class="panel__lead">似合う髪型が分かったら、次は美容室選び！</p>
+          <div class="js-salon-search" data-prefix="r"></div>
+        </section>
+
+        <!-- ④ オーダー文 -->
+        <section class="panel" id="sec-order" aria-labelledby="order-title">
+          <p class="step-label">STEP 7</p>
+          <h2 class="h2" id="order-title">✂️ 美容師さんにはこう伝えよう！</h2>
+          <p class="panel__lead">画像と文章の両方を見せると、イメージのズレが少なくなります。</p>
+          <div class="tabs js-style-tabs" data-scope="order" role="tablist"></div>
+          <div id="order-body"></div>
+        </section>
+
+        <!-- ⑤ セット方法 -->
+        <section class="panel" id="sec-set" aria-labelledby="set-title">
+          <p class="step-label">STEP 8</p>
+          <h2 class="h2" id="set-title">🪮 家でのセット方法</h2>
+          <p class="panel__lead">美容室で切ったあとも、自分で再現できるようにしよう。</p>
+          <div class="tabs js-style-tabs" data-scope="set" role="tablist"></div>
+          <div id="set-body"></div>
+        </section>
+
+        <!-- ⑥ Instagram -->
+        <section class="insta js-insta" aria-label="Instagramへの誘導"></section>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn--outline btn--block" id="btn-retry">もう一度診断する</button>
+          <button type="button" class="btn btn--ghost btn--block btn--danger js-clear-history">🗑 診断履歴を削除する</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 美容室だけ探す ================= -->
+    <section class="screen" id="screen-salon" aria-labelledby="salon-only-title">
+      <div class="wrap">
+        <p class="step-label">SALON SEARCH</p>
+        <h2 class="h2" id="salon-only-title">📍 その髪型が得意な美容室を探そう！</h2>
+        <p class="panel__lead">地域と髪型を選ぶだけ。診断を受けなくても検索できます。</p>
+        <div class="panel panel--flat">
+          <div class="js-salon-search" data-prefix="s"></div>
+        </div>
+        <div class="panel panel--flat cta-diag">
+          <p>どの髪型がいいか迷ってる？</p>
+          <button type="button" class="btn btn--primary btn--block" id="btn-salon-to-diag">無料で髪型診断する →</button>
+        </div>
+        <section class="insta js-insta" aria-label="Instagramへの誘導"></section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__brand">垢抜け関西人のAI髪型診断</p>
+    <ul class="footer__notes">
+      <li>顔写真は端末内で処理し、外部に送信・保存しません。</li>
+      <li>診断結果（回答とおすすめ髪型）だけを、この端末のブラウザに保存します。</li>
+      <li>この診断は顔の形の比率と回答から髪型を提案するもので、医学的な診断や外見の優劣を判定するものではありません。似合うことを保証するものでもありません。</li>
+      <li>位置情報・氏名・住所などの個人情報は集めません。</li>
+      <li>Googleマップ・ChatGPT・Instagramは外部のサービスです。移動先ではそれぞれの規約が適用されます。</li>
+    </ul>
+    <button type="button" class="btn btn--ghost btn--small js-clear-history">🗑 診断履歴を削除</button>
+  </footer>
+
+  <!-- 画像の拡大表示 -->
+  <div class="modal" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal__inner">
+      <button type="button" class="modal__close" data-close aria-label="閉じる">×</button>
+      <h3 class="modal__title" id="lightbox-title"></h3>
+      <div class="modal__img" id="lightbox-img"></div>
+      <p class="modal__hint" id="lightbox-hint"></p>
+    </div>
+  </div>
+
+  <!-- 美容師さんに見せる画面 -->
+  <div class="modal modal--show" id="showmode" hidden role="dialog" aria-modal="true" aria-labelledby="showmode-title">
+    <div class="modal__inner">
+      <button type="button" class="modal__close" data-close aria-label="閉じる">×</button>
+      <p class="showmode__lead">美容師さんへ</p>
+      <h3 class="showmode__title" id="showmode-title"></h3>
+      <div class="showmode__img" id="showmode-img"></div>
+      <p class="showmode__text" id="showmode-text"></p>
+      <ul class="showmode__notes" id="showmode-notes"></ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">このサイトを使うには JavaScript を有効にしてください。</p></noscript>
+
+  <script src="./config.js"></script>
+  <script src="./analytics.js"></script>
+  <script src="./hairstyles.js"></script>
+  <script src="./diagnosis.js"></script>
+  <script src="./salons.js"></script>
+  <script src="./face-analyzer.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
