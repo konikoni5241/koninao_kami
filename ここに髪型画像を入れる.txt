@@ -1,0 +1,18 @@
+このフォルダに、髪型の参考画像を入れてください。
+ファイル名は hairstyles.js の image に書かれた名前と同じにします。
+
+  natural-mash.jpg       … ナチュラルマッシュ
+  center-part.jpg        … センターパート
+  see-through-mash.jpg   … シースルーマッシュ
+  up-bang-short.jpg      … アップバングショート
+  korean-comma.jpg       … 韓国風コンマヘア
+  two-block-short.jpg    … ツーブロックショート
+  short-layer.jpg        … ショートレイヤー
+  natural-wolf.jpg       … ナチュラルウルフ
+  messy-mash.jpg         … 無造作マッシュ
+  very-short.jpg         … ベリーショート
+
+・縦長（4:5 くらい、例：1080×1350）がきれいに表示されます。
+・PNG や WebP を使う場合は hairstyles.js の image の拡張子も変えてください。
+・自分で撮影した写真や、利用の許可をもらった写真だけを使ってください。
+・画像が無い髪型は、自動で「準備中」のプレースホルダーになります。
