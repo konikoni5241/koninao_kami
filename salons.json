@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-21",
+  "note": "掲載美容室のデータです。実在し、掲載の許可を得た店舗だけを追加してください。書き方は README.md と salons.example.json を参照。",
+  "salons": []
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "YYYY-MM-DD",
+  "note": "【記入例】このファイルはサイトでは読み込まれません。書き方の見本です。実際の掲載は salons.json に書いてください。下の値はすべて架空の記入例です。",
+  "salons": [
+    {
+      "id": "example-salon-001",
+      "active": false,
+      "name": "（記入例）店舗名を入れる",
+      "address": "（記入例）〇〇県〇〇市〇〇町1-2-3",
+      "prefecture": "兵庫県",
+      "city": "神戸市",
+      "station": "（記入例）〇〇駅 徒歩3分",
+      "specialties": [
+        { "styleId": "center-part", "evidence": "salon_provided", "evidenceNote": "店舗からの申告" },
+        { "styleId": "korean-comma", "evidence": "portfolio_verified", "evidenceNote": "施術事例を運営が確認（YYYY-MM-DD）" }
+      ],
+      "mensCutPrice": 4500,
+      "studentPrice": 3500,
+      "stylists": [
+        { "name": "（記入例）担当者名", "specialtyNote": "メンズカット歴〇年" }
+      ],
+      "description": "（記入例）店舗の紹介文を150字くらいで書きます。",
+      "caseImages": [
+        { "src": "images/salons/example-salon-001/case1.jpg", "styleId": "center-part", "caption": "（記入例）センターパートの施術事例" }
+      ],
+      "websiteUrl": "https://example.com/",
+      "instagramUrl": "https://www.instagram.com/example/",
+      "reservationUrl": "https://example.com/reserve",
+      "listing": {
+        "type": "standard",
+        "sponsorLabel": "PR",
+        "startDate": "YYYY-MM-DD",
+        "endDate": "YYYY-MM-DD",
+        "contractId": ""
+      },
+      "verifiedAt": "YYYY-MM-DD"
+    }
+  ]
+}
